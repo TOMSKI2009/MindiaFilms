@@ -1035,6 +1035,47 @@
       color: rgba(255, 255, 255, 0.75);
     }
 
+    /* Video See More Button */
+    .video-see-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .btn-see-more {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 38px;
+      border: 1.5px solid var(--olive);
+      border-radius: var(--radius-pill);
+      font-family: var(--font-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--olive-light);
+      background: transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-see-more:hover {
+      background: var(--olive);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(139, 140, 106, 0.25);
+    }
+
+    .video-card.video-hidden {
+      display: none;
+    }
+
+    .video-card.video-revealing {
+      animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
     /* Video Modal */
     .video-modal {
       display: none;
@@ -1820,8 +1861,23 @@
           <h2 class="section-title" id="video-title" data-i18n="videoTitle">Video Gallery</h2>
           <div class="divider"></div>
         </div>
-        <div class="video-grid reveal">
-          <!-- New Video card: Irakli & Mariami -->
+        <div class="video-grid reveal" id="videoGrid">
+          <!-- Video card: Niko & Naniko (New Video) -->
+          <div class="video-card" tabindex="0" role="button" aria-label="Play Niko &amp; Naniko wedding film" data-video="https://youtu.be/8tjkJpXM_TU">
+            <picture>
+              <img class="video-thumbnail" src="https://img.youtube.com/vi/8tjkJpXM_TU/maxresdefault.jpg" alt="Niko and Naniko wedding film thumbnail" loading="lazy" />
+            </picture>
+            <div class="play-overlay">
+              <div class="play-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+              </div>
+              <span class="video-card-label" data-i18n="videoNikoNaniko">Niko &amp; Naniko</span>
+            </div>
+          </div>
+
+          <!-- Video card: Irakli & Mariami -->
           <div class="video-card" tabindex="0" role="button" aria-label="Play Irakli &amp; Mariami wedding film" data-video="https://youtu.be/X_Yjcgm0tj4">
             <picture>
               <img class="video-thumbnail" src="https://img.youtube.com/vi/X_Yjcgm0tj4/maxresdefault.jpg" alt="Irakli and Mariami wedding film thumbnail" loading="lazy" />
@@ -1836,8 +1892,7 @@
             </div>
           </div>
 
-
-          <!-- New Video card: Misho & Nini -->
+          <!-- Video card: Misho & Nini -->
           <div class="video-card" tabindex="0" role="button" aria-label="Play Misho &amp; Nini wedding film" data-video="https://youtu.be/mgCBeHWtRMw">
             <picture>
               <img class="video-thumbnail" src="https://img.youtube.com/vi/mgCBeHWtRMw/maxresdefault.jpg" alt="Misho and Nini wedding film thumbnail" loading="lazy" />
@@ -1852,7 +1907,7 @@
             </div>
           </div>
 
-          <!-- New Video card: Mamuka & Lika -->
+          <!-- Video card: Mamuka & Lika -->
           <div class="video-card" tabindex="0" role="button" aria-label="Play Mamuka &amp; Lika wedding film" data-video="https://youtu.be/0N0SAYf6oOg">
             <picture>
               <img class="video-thumbnail" src="https://img.youtube.com/vi/0N0SAYf6oOg/maxresdefault.jpg" alt="Mamuka and Lika wedding film thumbnail" loading="lazy" />
@@ -1866,7 +1921,7 @@
               <span class="video-card-label" data-i18n="videoMamukaLika">Mamuka &amp; Lika</span>
             </div>
           </div>
-          <!-- Video card 0 (New Video) -->
+          <!-- Video card 0 -->
           <div class="video-card" id="video-card-0" tabindex="0" role="button"
             aria-label="Play Nino &amp; Gurami wedding film" data-video="https://youtu.be/a02ACCvLT4o">
             <picture>
@@ -1879,7 +1934,7 @@
                   <polygon points="5 3 19 12 5 21 5 3" />
                 </svg>
               </div>
-              <span class="video-card-label">Nino &amp; Gurami</span>
+              <span class="video-card-label" data-i18n="videoNinoGurami">Nino &amp; Gurami</span>
             </div>
           </div>
           <!-- Video card 1 -->
@@ -1895,7 +1950,7 @@
                   <polygon points="5 3 19 12 5 21 5 3" />
                 </svg>
               </div>
-              <span class="video-card-label">Luka &amp; Tinatin</span>
+              <span class="video-card-label" data-i18n="videoLukaTinatin">Luka &amp; Tinatin</span>
             </div>
           </div>
           <!-- Video card 2 -->
@@ -1911,9 +1966,16 @@
                   <polygon points="5 3 19 12 5 21 5 3" />
                 </svg>
               </div>
-              <span class="video-card-label">Tornike &amp; Laliko</span>
+              <span class="video-card-label" data-i18n="videoTornikeLaliko">Tornike &amp; Laliko</span>
             </div>
           </div>
+        </div>
+
+        <!-- See More Videos Button -->
+        <div class="video-see-more-wrap" id="videoSeeMoreWrap" style="display: none;">
+          <button class="btn-see-more" id="btnVideoToggle" type="button" aria-expanded="false" aria-controls="videoGrid">
+            <span id="videoToggleText" data-i18n="videoSeeAll">See All</span>
+          </button>
         </div>
       </div>
     </div>
@@ -2535,9 +2597,15 @@
         album2Count: "10 Photos",
         album3Name: "Zaza & Sofo",
         album3Count: "10 Photos",
+        videoNikoNaniko: "Niko & Naniko",
         videoIrakliMariami: "Irakli & Mariami",
         videoMishoNini: "Misho & Nini",
-        videoMamukaLika: "Mamuka & Lika"
+        videoMamukaLika: "Mamuka & Lika",
+        videoNinoGurami: "Nino & Gurami",
+        videoLukaTinatin: "Luka & Tinatin",
+        videoTornikeLaliko: "Tornike & Laliko",
+        videoSeeAll: "See All",
+        videoShowLess: "Show Less"
       },
       ka: {
         navHome: "მთავარი",
@@ -2556,7 +2624,7 @@
         sectionLabelVideo: "კინემატოგრაფიული ისტორიები",
         videoTitle: "ვიდეო გალერეა",
         videoSubtitle: "ფოტოს მიღმა — გააცოცხლეთ ის მომენტები, რომლებიც გაღელვებთ.",
-        videoPlaceholderTitle: "თქვენი ვიდეო აქ გამოჩნდება",
+        videoPlaceholderTitle: "თქვენი ვიდეო აქ გამოჩდება",
         videoPlaceholderSub: "შეცვალეთ data-video ატრიბუტი თქვენი ვიდეოს ბმულით",
         sectionLabelFeedback: "თბილი სიტყვები",
         feedbackTitle: "რას ამბობენ წყვილები",
@@ -2594,13 +2662,75 @@
         album2Count: "10 ფოტო",
         album3Name: "Zaza & Sofo",
         album3Count: "10 ფოტო",
+        videoNikoNaniko: "Niko & Naniko",
         videoIrakliMariami: "Irakli & Mariami",
         videoMishoNini: "Misho & Nini",
-        videoMamukaLika: "Mamuka & Lika"
+        videoMamukaLika: "Mamuka & Lika",
+        videoNinoGurami: "Nino & Gurami",
+        videoLukaTinatin: "Luka & Tinatin",
+        videoTornikeLaliko: "Tornike & Laliko",
+        videoSeeAll: "ყველას ნახვა",
+        videoShowLess: "ნაკლების ჩვენება"
       }
     };
 
     let currentLang = localStorage.getItem('lang') || 'ka';
+
+    /* ── Video Gallery See All / Show Less Logic ── */
+    const VIDEO_VISIBLE_LIMIT = 6;
+    let videosExpanded = false;
+    const videoGrid = document.getElementById('videoGrid');
+    const videoCards = videoGrid ? Array.from(videoGrid.querySelectorAll('.video-card')) : [];
+    const videoSeeMoreWrap = document.getElementById('videoSeeMoreWrap');
+    const btnVideoToggle = document.getElementById('btnVideoToggle');
+    const videoToggleText = document.getElementById('videoToggleText');
+
+    function updateVideoGalleryUI() {
+      if (!videoGrid || !videoSeeMoreWrap || !btnVideoToggle || !videoToggleText) return;
+
+      if (videoCards.length <= VIDEO_VISIBLE_LIMIT) {
+        videoSeeMoreWrap.style.display = 'none';
+        videoCards.forEach(card => {
+          card.classList.remove('video-hidden', 'video-revealing');
+        });
+        return;
+      }
+
+      videoSeeMoreWrap.style.display = 'flex';
+      videoCards.forEach((card, index) => {
+        if (index >= VIDEO_VISIBLE_LIMIT) {
+          if (videosExpanded) {
+            card.classList.remove('video-hidden');
+            card.classList.add('video-revealing');
+          } else {
+            card.classList.add('video-hidden');
+            card.classList.remove('video-revealing');
+          }
+        } else {
+          card.classList.remove('video-hidden', 'video-revealing');
+        }
+      });
+
+      btnVideoToggle.setAttribute('aria-expanded', videosExpanded ? 'true' : 'false');
+      const textKey = videosExpanded ? 'videoShowLess' : 'videoSeeAll';
+      videoToggleText.setAttribute('data-i18n', textKey);
+      if (translations[currentLang] && translations[currentLang][textKey]) {
+        videoToggleText.textContent = translations[currentLang][textKey];
+      }
+    }
+
+    if (btnVideoToggle) {
+      btnVideoToggle.addEventListener('click', () => {
+        videosExpanded = !videosExpanded;
+        updateVideoGalleryUI();
+        if (!videosExpanded && videoGrid) {
+          const rect = videoGrid.getBoundingClientRect();
+          if (rect.top < 0) {
+            videoGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    }
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -2628,7 +2758,12 @@
           btn.classList.remove('active');
         }
       });
+
+      updateVideoGalleryUI();
     }
+
+    // Initialize initial video gallery visibility
+    updateVideoGalleryUI();
 
     setLanguage(currentLang);
 
