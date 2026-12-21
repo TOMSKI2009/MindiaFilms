@@ -1263,7 +1263,7 @@
 
     .contact-info {
       display: grid;
-      grid-template-columns: 1.1fr minmax(190px, 1.5fr) 1fr 1fr 1fr minmax(195px, 1.35fr);
+      grid-template-columns: minmax(195px, 1.4fr) repeat(3, 1fr) minmax(195px, 1.4fr);
       align-items: start;
       gap: 32px 12px;
       width: 100%;
@@ -1279,11 +1279,15 @@
       overflow-wrap: anywhere;
     }
 
-    @media (max-width: 1020px) {
-      .contact-info { grid-template-columns: 1fr minmax(205px, 1.3fr) 1fr; }
+    @media (max-width: 920px) {
+      .contact-info { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .contact-info > .contact-detail { grid-column: span 3; }
+      .contact-info > .social-link { grid-column: span 2; }
     }
     @media (max-width: 640px) {
       .contact-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-info > .contact-detail { grid-column: span 1; }
+      .contact-info > .contact-detail:first-child { grid-column: 1 / -1; }
       .contact-info .contact-detail-value { font-size: .85rem; }
     }
 
@@ -2249,19 +2253,6 @@
               <div class="contact-detail-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                   aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </div>
-              <div class="contact-detail-text">
-                <p class="contact-detail-label" data-i18n="contactLocationLabel">Studio Location</p>
-                <p class="contact-detail-value" data-i18n="contactLocationValue">Batumi</p>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                  aria-hidden="true">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
@@ -2778,8 +2769,6 @@
         sectionLabelContact: "Get in Touch",
         contactTitle: "Begin Your Story",
         contactSubtitle: "Every great wedding album starts with a conversation. Let's talk about yours.",
-        contactLocationLabel: "Studio Location",
-        contactLocationValue: "Batumi",
         contactEmailLabel: "Email",
         contactPhoneLabel: "Phone",
         bookNowContact: "Book via WhatsApp",
@@ -2846,8 +2835,6 @@
         sectionLabelContact: "დაგვიკავშირდით",
         contactTitle: "დაიწყეთ თქვენი ისტორია",
         contactSubtitle: "ყველა საუკეთესო საქორწილო ალბომი საუბრით იწყება. ვისაუბროთ თქვენსაზე.",
-        contactLocationLabel: "სტუდიის მისამართი",
-        contactLocationValue: "ბათუმი",
         contactEmailLabel: "ელ-ფოსტა",
         contactPhoneLabel: "ტელეფონი",
         bookNowContact: "დაჯავშნე WhatsApp-ით",
