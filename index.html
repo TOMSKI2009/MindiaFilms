@@ -2276,7 +2276,7 @@
       });
     });
 
-    /* ── Hero Carousel (auto-cycle only) ── */
+    /* ── Hero Carousel (auto-cycle and thumbnail preview) ── */
     const track = document.getElementById('carouselTrack');
     let currentSlide = 0;
     const totalSlides = 4;
@@ -2293,13 +2293,30 @@
     }
     startAuto();
 
-    /* ── Hero strip: lightbox only (marquee handled by CSS animation) ── */
+    /* ── Hero strip: hover preview and lightbox (marquee handled by CSS animation) ── */
     (function () {
       const strip = document.getElementById('heroStrip');
       if (!strip) return;
 
       /* Hero strip opens a single-image lightbox with no prev/next navigation */
       strip.querySelectorAll('.hero-strip-thumb').forEach(thumb => {
+        thumb.addEventListener('pointerenter', event => {
+          if (event.pointerType !== 'mouse') return;
+          const index = Array.from(track.children).findIndex(slide =>
+            slide.querySelector('img').getAttribute('src') === thumb.dataset.src
+          );
+          if (index < 0) return;
+          clearInterval(autoTimer);
+          track.style.transition = 'none';
+          goToSlide(index);
+        });
+
+        thumb.addEventListener('pointerleave', event => {
+          if (event.pointerType !== 'mouse') return;
+          track.style.removeProperty('transition');
+          startAuto();
+        });
+
         const openLB = () => {
           if (!thumb.dataset.src) return;
           /* Use single-image mode: clear lbPhotos so arrows are hidden */
