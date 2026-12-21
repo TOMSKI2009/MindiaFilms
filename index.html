@@ -682,7 +682,7 @@
     ============================================= */
     .album-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 20px;
     }
 
@@ -1811,6 +1811,23 @@
             </div>
           </div>
 
+          <!-- Album 4 -->
+          <div class="album-card" data-album="3" tabindex="0" role="button" aria-label="Open Mamuka &amp; Tamari album">
+            <picture>
+              <source srcset="images/mt-DSC09901-small.webp 600w, images/mt-DSC09901-medium.webp 1200w, images/mt-DSC09901-large.webp 1920w" type="image/webp" />
+              <img class="album-card-img" style="object-position: 31% center" src="images/mt-DSC09901.jpg" alt="Mamuka and Tamari cover photo" loading="lazy" />
+            </picture>
+            <div class="album-card-open-hint" aria-hidden="true">
+              <div class="album-open-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+            </div>
+            <div class="album-card-caption">
+              <p class="album-card-name" data-i18n="album4Name">Mamuka &amp; Tamari</p>
+              <p class="album-card-count" data-i18n="album4Count">12 Photos</p>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
@@ -2318,6 +2335,23 @@
           { src: 'images/zaza-and-sofo/best_108.jpg',  alt: 'Zaza and Sofo wedding photo' },
           { src: 'images/zaza-and-sofo/best_111.jpg',  alt: 'Zaza and Sofo wedding photo' }
         ]
+      },
+      {
+        nameKey: 'album4Name',
+        photos: [
+          { src: 'images/mt-DSC08748.jpg', alt: 'Mamuka and Tamari wedding photo 1' },
+          { src: 'images/mt-DSC09025.jpg', alt: 'Mamuka and Tamari wedding photo 2' },
+          { src: 'images/mt-DSC09296.jpg', alt: 'Mamuka and Tamari wedding photo 3' },
+          { src: 'images/mt-DSC09322.jpg', alt: 'Mamuka and Tamari wedding photo 4' },
+          { src: 'images/mt-DSC09563-2.jpg', alt: 'Mamuka and Tamari wedding photo 5' },
+          { src: 'images/mt-DSC09687.jpg', alt: 'Mamuka and Tamari wedding photo 6' },
+          { src: 'images/mt-DSC09758-2.jpg', alt: 'Mamuka and Tamari wedding photo 7' },
+          { src: 'images/mt-DSC09768.jpg', alt: 'Mamuka and Tamari wedding photo 8' },
+          { src: 'images/mt-DSC09792.jpg', alt: 'Mamuka and Tamari wedding photo 9' },
+          { src: 'images/mt-DSC09845.jpg', alt: 'Mamuka and Tamari wedding photo 10' },
+          { src: 'images/mt-DSC09901.jpg', alt: 'Mamuka and Tamari wedding photo 11' },
+          { src: 'images/mt-DSC09911.jpg', alt: 'Mamuka and Tamari wedding photo 12' }
+        ]
       }
     ];
 
@@ -2612,6 +2646,8 @@
         album2Count: "10 Photos",
         album3Name: "Zaza & Sofo",
         album3Count: "10 Photos",
+        album4Name: "Mamuka & Tamari",
+        album4Count: "12 Photos",
         videoMamukaMegi: "Mamuka & Megi",
         videoNikoNaniko: "Niko & Naniko",
         videoIrakliMariami: "Irakli & Mariami",
@@ -2678,6 +2714,8 @@
         album2Count: "10 ფოტო",
         album3Name: "Zaza & Sofo",
         album3Count: "10 ფოტო",
+        album4Name: "Mamuka & Tamari",
+        album4Count: "12 ფოტო",
         videoMamukaMegi: "Mamuka & Megi",
         videoNikoNaniko: "Niko & Naniko",
         videoIrakliMariami: "Irakli & Mariami",
