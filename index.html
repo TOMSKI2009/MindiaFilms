@@ -671,7 +671,7 @@
     ============================================= */
     .album-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -716,6 +716,19 @@
       color: var(--white);
       line-height: 1.2;
       transition: letter-spacing 0.35s ease;
+    }
+
+    @media (min-width: 1025px) {
+      .album-card-caption { padding: 40px 14px 20px; }
+      .album-card-name { font-size: clamp(1rem, 1.58vw, 1.2rem); }
+    }
+
+    @media (min-width: 501px) and (max-width: 1024px) {
+      .album-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 10px);
+      }
     }
 
     .album-card-count {
@@ -854,6 +867,27 @@
       border-radius: 3px;
       aspect-ratio: 3/2;
       background: #111;
+    }
+
+    /* Preserve the original framing in mixed portrait and landscape albums. */
+    .album-photo-grid.full-frames {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .full-frames .album-photo-item {
+      flex: 2 0 18%;
+      min-width: 0;
+      aspect-ratio: 2/3;
+    }
+
+    .full-frames .landscape { flex: 4.5 0 40.5%; aspect-ratio: 3/2; }
+    .full-frames .wide { flex: 1 0 46%; aspect-ratio: 16/9; }
+    .full-frames picture { position: absolute; inset: 0; }
+
+    @media (max-width: 768px) {
+      .full-frames .album-photo-item { flex-basis: 46%; }
+      .full-frames .landscape, .full-frames .wide { flex-basis: 100%; }
     }
 
     .album-photo-item img {
@@ -1853,6 +1887,23 @@
         <!-- Album card grid -->
         <div class="album-grid reveal" id="albumGrid">
 
+          <!-- Album 5 -->
+          <div class="album-card" data-album="4" tabindex="0" role="button" aria-label="Open Lasha &amp; Suzi album">
+            <picture>
+              <source sizes="(max-width: 500px) 100vw, (max-width: 1024px) 50vw, 220px" srcset="images/lasha-suzi-01-small.webp 600w, images/lasha-suzi-01-medium.webp 1200w, images/lasha-suzi-01-large.webp 1920w" type="image/webp" />
+              <img class="album-card-img" src="images/lasha-suzi-01.jpg" alt="Lasha and Suzi cover photo" loading="lazy" />
+            </picture>
+            <div class="album-card-open-hint" aria-hidden="true">
+              <div class="album-open-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+            </div>
+            <div class="album-card-caption">
+              <p class="album-card-name" data-i18n="album5Name">Lasha &amp; Suzi</p>
+              <p class="album-card-count" data-i18n="album5Count">24 Photos</p>
+            </div>
+          </div>
+
           <!-- Album 4 -->
           <div class="album-card" data-album="3" tabindex="0" role="button" aria-label="Open Mamuka &amp; Tamari album">
             <picture>
@@ -2499,6 +2550,36 @@
           { src: 'images/mt-DSC09901.jpg', alt: 'Mamuka and Tamari wedding photo 11' },
           { src: 'images/mt-DSC09911.jpg', alt: 'Mamuka and Tamari wedding photo 12' }
         ]
+      },
+      {
+        nameKey: 'album5Name',
+        fullFrames: true,
+        photos: [
+          { src: 'images/lasha-suzi-01.jpg', alt: 'Lasha and Suzi under the veil by the sea' },
+          { src: 'images/lasha-suzi-02.jpg', alt: 'Lasha and Suzi surrounded by their wedding party in the garden', format: 'landscape' },
+          { src: 'images/lasha-suzi-03.jpg', alt: 'The newlyweds kissing below the white floral arch' },
+          { src: 'images/lasha-suzi-04.jpg', alt: 'Suzi looking over her shoulder in a lace veil' },
+          { src: 'images/lasha-suzi-05.jpg', alt: 'The couple walking arm in arm with a white bouquet', format: 'landscape' },
+          { src: 'images/lasha-suzi-06.jpg', alt: 'Lasha and Suzi in a red doorway beneath a chandelier' },
+          { src: 'images/lasha-suzi-07.jpg', alt: 'Suzi in the meadow with her long train spread on the grass' },
+          { src: 'images/lasha-suzi-08.jpg', alt: 'A black and white portrait of the couple beneath a chandelier' },
+          { src: 'images/lasha-suzi-09.jpg', alt: 'Suzi with her bouquet in front of red curtains' },
+          { src: 'images/lasha-suzi-10.jpg', alt: 'Suzi in a lace veil against a red door', format: 'landscape' },
+          { src: 'images/lasha-suzi-11.jpg', alt: 'The couple framed by light and mist beneath a chandelier' },
+          { src: 'images/lasha-suzi-12.jpg', alt: 'A silhouette of Lasha and Suzi in profile' },
+          { src: 'images/lasha-suzi-13.jpg', alt: 'Suzi by a tall window framed by curtains' },
+          { src: 'images/lasha-suzi-14.jpg', alt: 'Lasha and Suzi beside a garden fountain' },
+          { src: 'images/lasha-suzi-15.jpg', alt: 'The couple by a wooden fence in the sunshine' },
+          { src: 'images/lasha-suzi-16.jpg', alt: 'Lasha and Suzi running hand in hand across the lawn' },
+          { src: 'images/lasha-suzi-17.jpg', alt: 'Lasha waiting at the white floral arch', format: 'landscape' },
+          { src: 'images/lasha-suzi-18.jpg', alt: 'Lasha and Suzi walking down the aisle together' },
+          { src: 'images/lasha-suzi-19.jpg', alt: 'The couple on the seaside promenade' },
+          { src: 'images/lasha-suzi-20.jpg', alt: 'Suzi holding her bouquet with Lasha behind her' },
+          { src: 'images/lasha-suzi-21.jpg', alt: 'Suzi and friends celebrating with white parasols', format: 'wide' },
+          { src: 'images/lasha-suzi-22.jpg', alt: 'Lasha lifting Suzi as she raises her bouquet', format: 'wide' },
+          { src: 'images/lasha-suzi-23.jpg', alt: 'The couple spinning together in the garden', format: 'wide' },
+          { src: 'images/lasha-suzi-24.jpg', alt: 'Lasha by the garden fence', format: 'wide' }
+        ]
       }
     ];
 
@@ -2567,9 +2648,11 @@
       const album = albums[albumIndex];
       albumModalTitleEl.textContent = translations[currentLang][album.nameKey] || album.nameKey;
       albumPhotoGrid.innerHTML = '';
+      albumPhotoGrid.classList.toggle('full-frames', !!album.fullFrames);
       album.photos.forEach((photo, i) => {
         const item = document.createElement('div');
         item.className = 'album-photo-item';
+        if (photo.format) item.classList.add(photo.format);
         item.setAttribute('tabindex', '0');
         item.setAttribute('role', 'button');
         item.setAttribute('aria-label', photo.alt);
@@ -2584,6 +2667,11 @@
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
           </div>`;
+        if (album.fullFrames) {
+          item.querySelector('source').sizes = photo.format
+            ? '(max-width: 768px) 100vw, 530px'
+            : '(max-width: 768px) 100vw, 270px';
+        }
         const openPhoto = () => openLightbox(album.photos, i);
         item.addEventListener('click', openPhoto);
         item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openPhoto(); });
@@ -2791,6 +2879,8 @@
         album3Count: "10 Photos",
         album4Name: "Mamuka & Tamari",
         album4Count: "12 Photos",
+        album5Name: "Lasha & Suzi",
+        album5Count: "24 Photos",
         videoZuraMariami: "Zura & Mariami",
         videoLadoMariami: "Lado & Mariami",
         videoMamukaMegi: "Mamuka & Megi",
@@ -2857,6 +2947,8 @@
         album3Count: "10 ფოტო",
         album4Name: "Mamuka & Tamari",
         album4Count: "12 ფოტო",
+        album5Name: "Lasha & Suzi",
+        album5Count: "24 ფოტო",
         videoZuraMariami: "Zura & Mariami",
         videoLadoMariami: "Lado & Mariami",
         videoMamukaMegi: "Mamuka & Megi",
